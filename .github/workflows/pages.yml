@@ -2,7 +2,7 @@ name: Publish 1600 Sprint
 on:
   push:
     branches: [main]
-    paths: [index.html, tutor.html, .github/workflows/pages.yml]
+    paths: [index.html, tutor.html, official.html, .github/workflows/pages.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
       - name: Stage only public application assets
         run: |
           mkdir -p _site
-          cp index.html tutor.html _site/
+          cp index.html tutor.html official.html _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
