@@ -1,0 +1,39 @@
+name: Released SAT snapshot audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'research/analyze-eqb.mjs'
+      - '.github/workflows/eqb-analysis.yml'
+permissions:
+  contents: read
+concurrency:
+  group: eqb-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout private analysis code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout public source snapshot (read only)
+        uses: actions/checkout@v4
+        with:
+          repository: 44fey/sat-practice-tool
+          ref: 97931c6ae63c9151b307ec5296e07f5b812c350d
+          path: source-snapshot
+          persist-credentials: false
+      - name: Compute aggregate audit without running upstream code
+        run: node research/analyze-eqb.mjs source-snapshot research/generated
+      - name: Upload aggregate-only report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eqb-content-aggregate
+          path: research/generated/
+          if-no-files-found: error
+          retention-days: 7
