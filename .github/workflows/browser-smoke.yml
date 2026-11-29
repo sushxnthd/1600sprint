@@ -1,0 +1,35 @@
+name: Browser smoke and responsive layout
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [official.html, research/browser-smoke.cjs, .github/workflows/browser-smoke.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: 44fey/sat-practice-tool
+          ref: 97931c6ae63c9151b307ec5296e07f5b812c350d
+          path: source-snapshot
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node research/browser-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dashboard-layout
+          path: browser-artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
