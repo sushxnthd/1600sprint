@@ -1,0 +1,30 @@
+section,skill,easy,medium,hard,total,score_band_7
+reading,"Inferences",13,13,26,52,11
+reading,"Central Ideas and Details",16,15,17,48,8
+reading,"Command of Evidence",36,32,36,104,21
+reading,"Words in Context",24,23,21,68,8
+reading,"Text Structure and Purpose",17,17,14,48,5
+reading,"Cross-Text Connections",15,9,13,37,7
+reading,"Rhetorical Synthesis",18,31,21,70,13
+reading,"Transitions",20,14,15,49,6
+reading,"Form, Structure, and Sense",17,19,23,59,15
+reading,"Boundaries",16,21,24,61,11
+math,"Linear equations in one variable",18,18,12,48,6
+math,"Linear equations in two variables",30,26,21,77,9
+math,"Linear inequalities in one or two variables",11,13,9,33,1
+math,"Systems of two linear equations in two variables",15,17,14,46,6
+math,"Linear functions",23,22,17,62,7
+math,"Nonlinear equations in one variable and systems of equations in two variables",15,30,24,69,11
+math,"Equivalent expressions",21,23,20,64,6
+math,"Nonlinear functions",17,34,36,87,17
+math,"Inference from sample statistics and margin of error",6,7,3,16,1
+math,"Percentages",15,9,10,34,6
+math,"Probability and conditional probability",12,11,6,29,4
+math,"Ratios, rates, proportional relationships, and units",14,15,7,36,3
+math,"Two-variable data: Models and scatterplots",13,11,8,32,3
+math,"One-variable data: Distributions and measures of center and spread",16,13,11,40,3
+math,"Evaluating statistical claims: Observational studies and experiments",2,3,6,11,2
+math,"Lines, angles, and triangles",17,11,12,40,7
+math,"Area and volume",13,17,13,43,5
+math,"Right triangles and trigonometry",4,8,17,29,8
+math,"Circles",3,11,16,30,6
